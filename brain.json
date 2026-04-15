@@ -1,0 +1,205 @@
+{
+  "name": "quantum-encryption",
+  "description": "Quantum encryption threat: 7 entries from 66-page o3 deep research. Current state of quantum computing, what breaks (RSA/ECC) vs what survives (AES-256), expert timelines (NSA/NIST/IBM/Google/Mosca/Aaronson), PQC migration status, sector vulnerability, government actions, probability estimates, investment implications. 52 sources cited.",
+  "created": "2026-04-15",
+  "lastUpdated": "2026-04-15",
+  "schemaType": "structured-research",
+  "entryCount": 7,
+  "categories": [
+    "cryptography",
+    "quantum-computing",
+    "timelines",
+    "migration",
+    "vulnerability",
+    "government-action",
+    "investment"
+  ],
+  "entries": [
+    {
+      "source": "o3 Deep Research - Section 1: Current State (Apr 2026)",
+      "sourceType": "structured research (o3, 66-page report)",
+      "date": "2026-04-15",
+      "content": "Current quantum computers have 100-400 physical qubits, far below threshold for breaking encryption. No fault-tolerant QC exists. Breaking RSA-2048 needs ~10K logical or ~1M physical qubits. We have 0 logical qubits at scale.",
+      "keyFacts": [
+        "IBM: 433-qubit Osprey (2022), 120-qubit Nighthawk + 112-qubit Loon (late 2025) for modular fault-tolerant arch",
+        "Google Willow: 105 qubits. Solved contrived benchmark in 5 min vs 10 septillion years classical. Did NOT break encryption. Real achievement: error correction scaling.",
+        "IonQ: ~20-30 effective qubits. PsiQuantum: plans 1M fault-tolerant by late 2020s, no large demo yet",
+        "Error rates: 0.1-1% two-qubit gate. Quantinuum Helios: 99.921% fidelity in 98 qubits",
+        "Google Dec 2024: crossed error-correction threshold - errors DECREASED as qubits added",
+        "RSA-2048 breaking: 2019 estimate 20M noisy qubits/8hrs. 2025: maybe 10K physical qubits/months (algorithmic improvements)",
+        "AES-256 under Grover: ~2^128 steps - astronomically beyond foreseeable quantum. Safe.",
+        "IBM roadmap: fault-tolerant by 2029 (ambitious, may slip). Hit qubit milestones on schedule.",
+        "Gap: machines millions of times too small. Need orders of magnitude more qubits AND error correction"
+      ],
+      "tags": [
+        "quantum-state",
+        "qubits",
+        "error-correction",
+        "willow",
+        "ibm-roadmap"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "o3 Deep Research - Section 2: What Breaks vs Survives",
+      "sourceType": "structured research",
+      "date": "2026-04-15",
+      "content": "All public-key crypto (RSA, ECC, DH) broken by Shors algorithm. Symmetric (AES, SHA) survives with bigger keys. Threat is primarily asymmetric crypto crisis. Harvest-now-decrypt-later confirmed happening.",
+      "keyFacts": [
+        "RSA-2048: BROKEN by Shor. All RSA links, certs, signatures insecure. Hours to days with sufficient qubits.",
+        "ECC (Bitcoin ECDSA, TLS, Signal X25519): BROKEN by Shor. 256-bit ECC as breakable as RSA-2048.",
+        "Diffie-Hellman: BROKEN by Shor. All DH VPN sessions retroactively decryptable.",
+        "AES-128: Partially vulnerable. Grover halves key (128->64 bits). Astronomical but theoretically reachable.",
+        "AES-256: NOT vulnerable. Drops to ~128-bit under Grover. 2^128 is inconceivably large. Safe for foreseeable future.",
+        "SHA-256: NOT broken. Minor weakening. Hash functions survive quantum with parameter tweaks.",
+        "CRITICAL: If RSA/ECC key exchange breaks, attacker gets AES session key from handshake. AES is moot. Whole system collapses through weakest link.",
+        "Harvest Now Decrypt Later: CONFIRMED by NSA, Google. Nation-states actively stockpiling encrypted traffic for future decryption. Data with >10yr sensitivity at risk NOW.",
+        "Consequence: entire public-key infrastructure (PKI) securing web, email, finance, etc. needs wholesale replacement. Symmetric ciphers just need bigger keys."
+      ],
+      "tags": [
+        "rsa",
+        "ecc",
+        "aes",
+        "shor",
+        "grover",
+        "harvest-now-decrypt-later",
+        "public-key-crisis"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "o3 Deep Research - Section 3: Timelines (8 sources)",
+      "sourceType": "structured research",
+      "date": "2026-04-15",
+      "content": "Expert consensus: Q-Day most likely in 2030s. Range 2030-2040, center ~2035. 5-10% by 2030, 30-50% by 2035, >70% by 2040.",
+      "keyFacts": [
+        "NSA: 2035 hard deadline for National Security Systems. Acting as if CRQC likely by mid-2030s.",
+        "NIST: Complete transition by 2035. Notes state actors might have quantum by 2028.",
+        "IBM: By 2030 or early 2030s. Joined alliance warning 'by 2030 or even before.'",
+        "Google (Mar 2026): 2029-2033 range. 10% probability by 2032. Citing ~10K qubits now needed (was millions).",
+        "China: Possibly 2030s, maybe sooner secretly. $10B National Quantum Lab. Racing neck-and-neck with West.",
+        "Michele Mosca: 50% chance by 2031. Almost certain by 2040.",
+        "Scott Aaronson: Not this decade, possibly 2035-2040. Realist skeptic. If factoring papers go silent, someone succeeded quietly.",
+        "PROBABILITY: Before 2030 ~5-10%, before 2035 ~30-50%, before 2040 >70%.",
+        "Lab demo to practical threat: MONTHS not years. Once proven, scaling is incremental. First nation could weaponize immediately if secret."
+      ],
+      "tags": [
+        "timelines",
+        "q-day",
+        "nsa",
+        "nist",
+        "ibm",
+        "google",
+        "china",
+        "mosca",
+        "aaronson",
+        "probability"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "o3 Deep Research - Section 4: PQC Migration Status",
+      "sourceType": "structured research",
+      "date": "2026-04-15",
+      "content": "NIST standards finalized Aug 2024. Migration begun among governments and tech giants but behind schedule. 90% of companies unprepared. Y2K comparison: we are at ~1995.",
+      "keyFacts": [
+        "NIST algorithms (Aug 2024): ML-KEM/Kyber (key exchange), ML-DSA/Dilithium (signatures), SLH-DSA/SPHINCS+ (backup). FALCON also standardizing.",
+        "Chrome: testing hybrid PQC TLS. Not default yet. AWS: hybrid PQC in KMS/TLS. Azure: IPsec VPN prototype. IBM: PQC in zSeries hardware.",
+        "Banking/SWIFT: planning/pilot only. No bank has flipped customer transactions to PQC.",
+        "Bitcoin: NO migration. Hard fork required. Community considers it future problem. >60% supply in exposed-key addresses.",
+        "Ethereum: NO migration. Vitalik mentioned PQC but no code changes.",
+        "Consumer VPNs: nothing. OpenVPN/WireGuard dont have PQC. Corporate VPNs: testing phase.",
+        "US: NSA CNSA 2.0 = 2035 deadline. EU: 2030 govt, 2035 others.",
+        "Trump admin (2025): SCRAPPED Biden PQC acceleration efforts as 'problematic and distracting.'",
+        "90% of companies unprepared (2025 poll). Migration takes 10-15 years. Estimated cost: tens of billions globally.",
+        "Y2K parallel: we are at ~1995 awareness level. If Q-Day is 2035, we should be in full swing NOW. We are not."
+      ],
+      "tags": [
+        "pqc",
+        "nist",
+        "kyber",
+        "dilithium",
+        "migration",
+        "bitcoin",
+        "swift",
+        "trump",
+        "y2k"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "o3 Deep Research - Section 5: Sector Vulnerability",
+      "sourceType": "structured research",
+      "date": "2026-04-15",
+      "content": "Every digital sector touched. Public-key-dependent systems most vulnerable. Crypto and code-signing have fatal dependency with no fallback. Most sectors still in vulnerable category.",
+      "keyFacts": [
+        "Bitcoin: VERY HIGH. ECDSA directly broken. >60% supply at risk. No migration. Worst case: massive theft, currency collapse overnight.",
+        "Code signing: VERY HIGH. Forged Windows Update = global malware pandemic. Hundreds of millions of devices. Trust model of software distribution collapses.",
+        "Banking: HIGH. Forge SWIFT messages, impersonate banks. Partial mitigations (out-of-band confirms).",
+        "Government classified: VARIABLE. Top-secret often OTP/symmetric (safe). SECRET-level uses ECC (vulnerable). Decades of archives at risk.",
+        "Healthcare: HIGH. Largely unprepared. Privacy breaches, device manipulation potential.",
+        "IoT: HIGH. Largely unprepared. Many devices can NEVER be updated. Physical safety at risk.",
+        "Corporate trade secrets: HIGH. First CRQC possessor can harvest worlds corporate secrets.",
+        "Pattern: most vulnerable = long-term public-key credentials + long device lifecycles. Crypto/code-signing have NO fallback."
+      ],
+      "tags": [
+        "vulnerability",
+        "bitcoin",
+        "code-signing",
+        "banking",
+        "healthcare",
+        "iot",
+        "corporate"
+      ],
+      "confidence": "medium-high"
+    },
+    {
+      "source": "o3 Deep Research - Sections 6+7: Govt Actions + Honest Assessment",
+      "sourceType": "structured research",
+      "date": "2026-04-15",
+      "content": "Most likely outcome: partial exposure (Option C). Not apocalypse but serious incidents hitting laggards. AI + quantum = double whammy for defense. No credible voice says threat is overhyped.",
+      "keyFacts": [
+        "US: NSM-10 (2022), CNSA 2.0, Quantum Cybersecurity Preparedness Act. Biden pushed hard. Trump scrapped some acceleration.",
+        "China: $10B National Quantum Lab, QKD networks, 66-qubit processors. At least on par with West. May have secret programs.",
+        "EU: EuroQCI, 2030 govt deadline, ENISA guidance. Germany BSI recommending PQC by mid-2020s.",
+        "No credible voice says overhyped. Closest: some academics caution against panic while urging migration. Not the same as denying threat.",
+        "Most likely scenario: PARTIAL EXPOSURE. Major systems mostly migrated. But stragglers hit hard. Some hacks succeed spectacularly.",
+        "AI + Quantum double whammy: Mythos finds thousands of zero-days (software holes). Quantum breaks encryption (crypto locks). Offense gets battering ram AND skeleton key.",
+        "Lab demo to weaponization: months. Once first factorization achieved, scaling is engineering refinement not new science.",
+        "Aaronson warning: if quantum cryptanalysis research papers suddenly go silent, a government may have succeeded quietly. We might only find out when past encrypted messages appear on Wikileaks."
+      ],
+      "tags": [
+        "assessment",
+        "partial-exposure",
+        "ai-quantum-double-whammy",
+        "government-actions",
+        "china",
+        "trump"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "o3 Deep Research - Section 8: Investment Angle + Individual Actions",
+      "sourceType": "structured research",
+      "date": "2026-04-15",
+      "content": "Cybersecurity vendors are the investment winners. PQC is a real market category, not vaporware. For individuals: update software, use AES-256 for long-term data, dont fall for quantum-proof scams.",
+      "keyFacts": [
+        "Investment winners: Thales (HSMs), Cisco (quantum-safe routers), Cloudflare (PQC CDN/TLS), IBM (quantum-safe consulting), Palo Alto/Fortinet (PQC firewalls).",
+        "Quantum computing companies: IonQ (IONQ), Rigetti (RGTI), D-Wave (QBTS) benefit from fear. Google/Alphabet, Intel for quantum research.",
+        "Consulting boom: Accenture etc. get Y2K-style crypto inventory/migration contracts.",
+        "Insurance: increased cyber premiums but also catastrophic payout risk from quantum breaches.",
+        "PQC market: REAL, not vaporware. NIST standards finalized, govt RFPs require quantum-resistant. Multi-billion over next decade.",
+        "For AI-Stocks engine: cybersecurity software gets TAM expansion. Banks/insurance = compliance cost. Defense = quantum-safe comms contracts.",
+        "Individual actions: keep software updated (vendors will add PQC), use AES-256 for sensitive long-term files, dont reuse encryption keys long-term, dont fall for quantum-proof product scams, if holding Bitcoin into 2030s watch for PQC fork announcements."
+      ],
+      "tags": [
+        "investment",
+        "cybersecurity",
+        "pqc-market",
+        "individual-actions",
+        "bitcoin"
+      ],
+      "confidence": "medium"
+    }
+  ]
+}
