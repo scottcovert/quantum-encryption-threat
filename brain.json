@@ -2,9 +2,9 @@
   "name": "quantum-encryption",
   "description": "Quantum encryption threat: 7 entries from 66-page o3 deep research. Current state of quantum computing, what breaks (RSA/ECC) vs what survives (AES-256), expert timelines (NSA/NIST/IBM/Google/Mosca/Aaronson), PQC migration status, sector vulnerability, government actions, probability estimates, investment implications. 52 sources cited.",
   "created": "2026-04-15",
-  "lastUpdated": "2026-04-15",
+  "lastUpdated": "2026-05-08",
   "schemaType": "structured-research",
-  "entryCount": 7,
+  "entryCount": 8,
   "categories": [
     "cryptography",
     "quantum-computing",
@@ -200,6 +200,22 @@
         "bitcoin"
       ],
       "confidence": "medium"
+    },
+    {
+      "id": "qe-008-index",
+      "source": "quantumdecryption.pdf",
+      "sourceType": "pdf-report",
+      "date": "2026-05-08",
+      "title": "INDEX ENTRY — Quantum Decryption (PDF report on Q-Day cryptographic threat)",
+      "content": "Reference PDF (~640KB) on quantum decryption / Q-Day threat to current public-key cryptography. Topic-adjacent to existing brain entries on PQC migration, harvest-now-decrypt-later attack vectors, and investment angles. File available for deep-read when needed for specific claims/timelines/migration specifics. File: /intake/processed/quantumdecryption.pdf",
+      "tags": [
+        "quantum-decryption",
+        "q-day",
+        "pqc",
+        "research-source",
+        "indexOnly"
+      ],
+      "indexOnly": true
     }
   ]
 }
